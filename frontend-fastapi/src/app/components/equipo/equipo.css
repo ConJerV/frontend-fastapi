@@ -1,0 +1,62 @@
+/* ======= Layout general ======= */
+.page { padding: 16px 20px; }
+
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.topbar .left { display:flex; gap:10px; align-items:center; }
+
+/* ======= Sección títulos ======= */
+.section-head { display:flex; align-items:center; gap:10px; margin:14px 0 8px; }
+.rail { width:6px; height:22px; border-radius:6px; display:inline-block; }
+.rail--green { background:#22c55e; }
+
+/* ======= Card ======= */
+.card { background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+
+/* ======= Tabla ======= */
+.table-simple { width:100%; border-collapse:collapse; }
+.table-simple th, .table-simple td { border-bottom:1px solid #e5e7eb; padding:8px 10px; text-align:left; font-size:14px; }
+.table-simple th { background:#fafafa; font-weight:600; }
+/* Hover en filas */
+.table-simple tr:hover td { background:#f9fafb; }
+
+/* Col helpers (opcional) */
+.col-usuario { min-width:180px; }
+.col-rol     { width:160px; }
+.col-ded     { width:140px; }
+.col-fecha   { width:170px; }
+.col-com     { min-width:220px; }
+.col-acc     { width:120px; }
+
+/* ======= Inputs ======= */
+.input { border:1px solid #e5e7eb; border-radius:6px; height:32px; padding:0 8px; box-sizing:border-box; }
+.input.sm { width:100%; }
+.input:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,.15); }
+
+/* Dedicación % alineado a la derecha */
+input[type="number"].input { text-align:right; }
+
+/* ======= Acciones ======= */
+.actions { display:flex; gap:6px; justify-content:center; }
+.icon-btn { border:none; background:transparent; cursor:pointer; padding:4px; border-radius:6px; }
+.icon-btn:hover { background:#f3f4f6; }
+.icon-btn.ok { color:#166534; }
+.icon-btn.danger { color:#b91c1c; }
+
+/* ======= Botones topbar (como Avance) ======= */
+.btn-primary, .btn-secondary {
+  height:34px; border-radius:6px; padding:0 12px; font-weight:600; border:1px solid transparent; cursor:pointer;
+}
+.btn-primary { background:#2563eb; color:#fff; border-color:#2563eb; }
+.btn-primary:hover { filter:brightness(1.05); }
+.btn-secondary { background:#fff; color:#374151; border-color:#e5e7eb; }
+.btn-secondary:hover { background:#f9fafb; }
+
+/* ======= Agregar fila ======= */
+.add-row { color:#1976d2; font-size:14px; cursor:pointer; padding:10px 12px; font-weight:500; }
+.add-row:hover { text-decoration:underline; }
+
+/* ======= Estado guardando ======= */
+.saving { opacity:.7; }
+
+/* ======= Mensaje de error ======= */
+.error { margin-top:8px; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; border-radius:8px; padding:8px 10px; }

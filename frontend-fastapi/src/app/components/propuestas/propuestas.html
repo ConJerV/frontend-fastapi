@@ -1,0 +1,135 @@
+<div class="page">
+  <div class="topbar">
+    <div class="left">
+      <input class="input" placeholder="Buscar" [(ngModel)]="filtro" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span class="rail rail--green"></span>
+    <h2>Propuestas activas</h2>
+  </div>
+
+  <div class="card">
+    <table class="table-simple">
+      <thead>
+        <tr>
+          <th class="col-nombre">Propuesta</th>
+          <th class="col-desc">Descripción</th>
+          <th class="col-anio">Año</th>
+          <th class="col-cli">Cliente</th>
+          <th class="col-tipo">Proyecto</th>
+          <th class="col-sponsor">Sponsor</th>
+          <th class="col-tiempo">Tiempo est. (m)</th>
+          <th class="col-estado">Estado</th>
+          <th class="col-acciones" style="width:120px; text-align:center;">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of lista" [class.saving]="p._saving">
+          <!-- Nombre auto (solo lectura) -->
+          <td class="col-nombre">
+            <input class="input sm mono"
+                   [value]="p.nombre_auto || buildNombreAuto(p)"
+                   readonly />
+          </td>
+
+          <!-- Descripción -->
+          <td class="col-desc">
+            <ng-container *ngIf="p.editing; else descRead">
+              <input class="input sm"
+                     [(ngModel)]="p.nombre_propuesta"
+                     (blur)="onChange(p, 'nombre_propuesta', p.nombre_propuesta)" />
+            </ng-container>
+            <ng-template #descRead>{{ p.nombre_propuesta || '—' }}</ng-template>
+          </td>
+
+          <!-- Año -->
+          <td class="col-anio">
+            <ng-container *ngIf="p.editing; else anioRead">
+              <input class="input sm" type="number"
+                     [(ngModel)]="p.anio"
+                     (blur)="onChange(p, 'anio', (p.anio || '').toString())" />
+            </ng-container>
+            <ng-template #anioRead>{{ p.anio || '—' }}</ng-template>
+          </td>
+
+          <!-- Cliente -->
+          <td class="col-cli">
+            <ng-container *ngIf="p.editing; else cliRead">
+              <select class="input sm"
+                      [(ngModel)]="p.cod_cliente"
+                      (change)="onChange(p, 'cod_cliente', p.cod_cliente)">
+                <option [ngValue]="null">—</option>
+                <option *ngFor="let c of clientes" [ngValue]="c.codigo">{{ c.valor }}</option>
+              </select>
+            </ng-container>
+            <ng-template #cliRead>{{ clienteLabel(p.cod_cliente) }}</ng-template>
+          </td>
+
+          <!-- Tipo (prop_tipo: PROY/CON/ASE) -->
+          <td class="col-tipo">
+            <ng-container *ngIf="p.editing; else tipoRead">
+              <select class="input sm"
+                      [(ngModel)]="p.tipo"
+                      (change)="onChange(p, 'tipo', p.tipo)">
+                <option *ngFor="let t of propTipos" [ngValue]="t.codigo">{{ t.valor }}</option>
+              </select>
+            </ng-container>
+            <ng-template #tipoRead>{{ tipoLabel(p.tipo) }}</ng-template>
+          </td>
+
+          <!-- Sponsor -->
+          <td class="col-sponsor">
+            <ng-container *ngIf="p.editing; else sponRead">
+              <input class="input sm"
+                     [(ngModel)]="p.sponsor"
+                     (blur)="onChange(p, 'sponsor', p.sponsor)" />
+            </ng-container>
+            <ng-template #sponRead>{{ p.sponsor || '—' }}</ng-template>
+          </td>
+
+          <!-- Tiempo estimado -->
+          <td class="col-tiempo">
+            <ng-container *ngIf="p.editing; else tieRead">
+              <input class="input sm right" type="number" step="0.1" min="0"
+                     [(ngModel)]="p.tiempo_estimado"
+                     (blur)="onChange(p, 'tiempo_estimado', p.tiempo_estimado)" />
+            </ng-container>
+            <ng-template #tieRead>{{ p.tiempo_estimado ?? '—' }}</ng-template>
+          </td>
+
+          <!-- Estado (prop_estado) -->
+          <td class="col-estado">
+            <ng-container *ngIf="p.editing; else estRead">
+              <select class="input sm"
+                      [(ngModel)]="p.estado"
+                      (change)="onChange(p, 'estado', p.estado)">
+                <option *ngFor="let e of estados" [ngValue]="e.codigo">{{ e.valor }}</option>
+              </select>
+            </ng-container>
+            <ng-template #estRead>{{ estadoLabel(p.estado) }}</ng-template>
+          </td>
+
+          <!-- Acciones -->
+          <td class="col-acciones">
+            <ng-container *ngIf="p.editing; else rowActions">
+              <button class="icon-btn ok" title="Guardar" [disabled]="p._saving" (click)="guardarFila(p)">✔</button>
+              <button class="icon-btn danger" title="Cancelar" [disabled]="p._saving" (click)="cancelarFila(p)">✖</button>
+            </ng-container>
+
+            <ng-template #rowActions>
+              <button class="icon-btn" title="Editar" [disabled]="p._saving" (click)="editarFila(p)">✎</button>
+              <button class="icon-btn danger" title="Eliminar" [disabled]="p._saving" (click)="eliminarFila(p)">🗑</button>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="add-row" (click)="agregarFila()">+ Agregar propuesta</div>
+
+    <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<header class="topbar">
+  <div class="left">
+    <button class="menu-toggle" type="button" (click)="onToggle()" aria-label="Abrir menú">
+      <mat-icon aria-hidden="true">menu</mat-icon>
+    </button>
+    <img class="logo" src="assets/images/entersoft-logo.png" alt="Entersoft" />
+    <span class="title">Entersoft</span>
+  </div>
+
+  <div class="right">
+    <!-- Ahora sí llama al método logout() -->
+    <button class="btn-logout" type="button" (click)="logout()">
+      Cerrar Sesión
+    </button>
+  </div>
+</header>

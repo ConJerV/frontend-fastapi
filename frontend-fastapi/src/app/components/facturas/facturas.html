@@ -1,0 +1,82 @@
+<div class="page">
+  <div class="section-head">
+    <span class="rail rail--green"></span>
+    <h2>Facturas</h2>
+  </div>
+
+  <div class="topbar">
+    <div class="left">
+      <label class="filter">
+        <span>Proyecto:</span>
+        <select class="input sm" [(ngModel)]="filtroProyectoId" (ngModelChange)="onFiltroProyectoChange()">
+          <option [ngValue]="null">Todos</option>
+          <option *ngFor="let p of proyectos" [ngValue]="p.id">
+            {{ p.nombre_propuesta || ('Proyecto ' + p.id) }}
+          </option>
+        </select>
+      </label>
+
+      <button class="btn-secondary" (click)="agregarFila()">+ Agregar factura</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <table class="table-simple">
+      <thead>
+        <tr>
+          <th style="min-width:260px">Proyecto</th>
+          <th>Fecha</th>
+          <th>Hito</th>
+          <th>Estado</th>
+          <th>Fecha estado</th>
+          <th style="width:120px; text-align:center;">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- Fila nueva -->
+        <tr *ngIf="nueva" [class.saving]="nueva._saving">
+          <td>
+            <select class="input sm" [(ngModel)]="nueva.proyecto_id">
+              <option [ngValue]="null">Seleccione…</option>
+              <option *ngFor="let p of proyectos" [ngValue]="p.id">
+                {{ p.nombre_propuesta || ('Proyecto ' + p.id) }}
+              </option>
+            </select>
+          </td>
+          <td><input class="input sm" type="date" [(ngModel)]="nueva.fecha" /></td>
+          <td><input class="input sm" type="text" maxlength="10" placeholder="HITO" [(ngModel)]="nueva.hito" /></td>
+          <td>
+            <select class="input sm" [(ngModel)]="nueva.estado">
+              <option *ngFor="let e of estados" [ngValue]="e">{{ e }}</option>
+            </select>
+          </td>
+          <td><input class="input sm" type="date" [(ngModel)]="nueva.fecha_estado" /></td>
+          <td class="actions">
+            <button class="icon-btn ok" (click)="guardarNueva()" [disabled]="nueva._saving">✔</button>
+            <button class="icon-btn danger" (click)="cancelarNueva()" [disabled]="nueva._saving">✖</button>
+          </td>
+        </tr>
+
+        <!-- Sin datos -->
+        <tr *ngIf="!nueva && facturas.length === 0">
+          <td colspan="6" style="text-align:center; color:#6b7280;">Sin facturas.</td>
+        </tr>
+
+        <!-- Filas -->
+        <tr *ngFor="let r of facturas" [class.saving]="r._saving">
+          <td>{{ proyectoLabel(r.proyecto_id) }}</td>
+          <td>{{ r.fecha | date:'dd - MM - yyyy' }}</td>
+          <td>{{ (r.hito || '').trim() }}</td>
+          <td>{{ (r.estado || '').trim() }}</td>
+          <td>{{ r.fecha_estado | date:'dd - MM - yyyy' }}</td>
+          <td class="actions">
+            <button class="icon-btn danger" title="Eliminar" (click)="eliminarFila(r)" [disabled]="r._saving">🗑</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+  </div>
+</div>

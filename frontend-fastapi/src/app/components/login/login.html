@@ -1,0 +1,105 @@
+<div class="login-hero">
+  <div class="login-panel">
+
+    <!-- Avatar centrado -->
+    <div class="avatar">
+      <mat-icon aria-hidden="true">person</mat-icon>
+    </div>
+
+    <h1 class="title">Bienvenido</h1>
+
+    <form (ngSubmit)="submit()" autocomplete="off" novalidate>
+
+      <!-- Usuario -->
+      <mat-form-field appearance="fill" class="field glass full-width">
+        <mat-icon matPrefix aria-hidden="true">person</mat-icon>
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          id="username"
+          name="username"
+          type="email"
+          [(ngModel)]="username"
+          autocomplete="username"
+          required
+          [disabled]="loading"
+        />
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="fill" class="field glass full-width">
+        <mat-icon matPrefix aria-hidden="true">lock</mat-icon>
+        <mat-label>Password</mat-label>
+
+        <input
+          matInput
+          [type]="hide ? 'password' : 'text'"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          required
+          [disabled]="loading"
+        />
+
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hide = !hide"
+          [attr.aria-label]="hide ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+          [disabled]="loading"
+        >
+          <mat-icon>{{ hide ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <!-- Remember + Forgot -->
+      <div class="row muted">
+        <mat-checkbox
+          [(ngModel)]="remember"
+          name="remember"
+          id="remember"
+          [disabled]="loading"
+        >
+          Recordar
+        </mat-checkbox>
+
+        <button class="link" type="button" (click)="goRecover()" [disabled]="loading">
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+
+    <!-- Error -->
+      <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+      <!-- Login -->
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="btn-login full-width"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Ingresando…' : 'LOGIN' }}
+      </button>
+
+      <div class="or">— o —</div>
+
+      <!-- Microsoft -->
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="microsoftLogin()"
+        class="btn-ms full-width"
+        [disabled]="loading"
+        aria-label="Iniciar sesión con Microsoft"
+      >
+        <img src="assets/images/microsoft.svg" alt="" aria-hidden="true" />
+        <span>Iniciar sesión con Microsoft</span>
+      </button>
+
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,118 @@
+<div class="page">
+  <div class="section-head">
+    <span class="rail rail--green"></span>
+    <h2>Proyectos</h2>
+  </div>
+
+  <div class="card">
+    <table class="table-simple">
+      <thead>
+        <tr>
+          <th>Propuesta</th>
+          <th>Año</th>
+          <th>Fecha Inicio</th>
+          <th>Fecha Término</th>
+          <th>Tipo Facturación</th>
+          <th>Estado</th>
+          <th>Jefe Proyecto Cliente</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of proyectos" [class.saving]="r._saving">
+          <!-- Propuesta -->
+          <td>
+            <ng-container *ngIf="r._isNew || r.editing; else propRead">
+              <select class="input sm"
+                      [(ngModel)]="r.propuesta_id"
+                      (ngModelChange)="onChange(r, 'propuesta_id', r.propuesta_id!)">
+                <option [ngValue]="null">Seleccione propuesta…</option>
+                <option *ngFor="let p of propuestasLite" [ngValue]="p.id">
+                  {{p.nombre_auto || p.nombre_propuesta || p.id }}
+                </option>
+              </select>
+            </ng-container>
+            <ng-template #propRead>
+              {{ r.nombre_auto || r.nombre_propuesta || propuestaLabel(r.propuesta_id) }}
+            </ng-template>
+          </td>
+
+          <td>{{ r.anio || '—' }}</td>
+
+          <td>
+            <ng-container *ngIf="r._isNew || r.editing; else fiRead">
+              <input class="input sm" type="date"
+                     [(ngModel)]="r.fecha_inicio"
+                     (ngModelChange)="onChange(r, 'fecha_inicio', r.fecha_inicio!)" />
+            </ng-container>
+            <ng-template #fiRead>{{ r.fecha_inicio || '—' }}</ng-template>
+          </td>
+
+          <td>
+            <ng-container *ngIf="r._isNew || r.editing; else ftRead">
+              <input class="input sm" type="date"
+                     [(ngModel)]="r.fecha_termino"
+                     (ngModelChange)="onChange(r, 'fecha_termino', r.fecha_termino!)" />
+            </ng-container>
+            <ng-template #ftRead>{{ r.fecha_termino || '—' }}</ng-template>
+          </td>
+
+          <td>
+            <ng-container *ngIf="r._isNew || r.editing; else tfRead">
+              <select class="input sm"
+                      [(ngModel)]="r.tipo_facturacion"
+                      (ngModelChange)="onChange(r, 'tipo_facturacion', (r.tipo_facturacion || '').toUpperCase())">
+                <option *ngFor="let t of tiposFact" [ngValue]="t.codigo">{{ t.valor }}</option>
+              </select>
+            </ng-container>
+            <ng-template #tfRead>{{ tipoFactLabel(r.tipo_facturacion) }}</ng-template>
+          </td>
+
+          <td>
+            <ng-container *ngIf="r._isNew || r.editing; else estRead">
+              <select class="input sm"
+                      [(ngModel)]="r.estado"
+                      (ngModelChange)="onChange(r, 'estado', (r.estado || '').toUpperCase())">
+                <option *ngFor="let e of estados" [ngValue]="e.codigo">{{ e.valor }}</option>
+              </select>
+            </ng-container>
+            <ng-template #estRead>{{ estadoLabel(r.estado) }}</ng-template>
+          </td>
+
+          <td>
+            <ng-container *ngIf="r._isNew || r.editing; else jpRead">
+              <input class="input sm" type="text"
+                     [(ngModel)]="r.jp_cliente"
+                     (ngModelChange)="onChange(r, 'jp_cliente', r.jp_cliente)"
+                     placeholder="Nombre JP" />
+            </ng-container>
+            <ng-template #jpRead>{{ r.jp_cliente || '—' }}</ng-template>
+          </td>
+
+          <td class="actions">
+            <ng-container *ngIf="r._isNew || r.editing; else rowActions">
+              <button class="icon-btn ok" title="Guardar" [disabled]="r._saving"
+                      (click)="r._isNew ? guardarNuevo(r) : guardarFila(r)">✔</button>
+              <button class="icon-btn danger" title="Cancelar" [disabled]="r._saving"
+                      (click)="cancelarFila(r)">✖</button>
+            </ng-container>
+
+            <ng-template #rowActions>
+              <button class="icon-btn" title="Ver Equipo" [routerLink]="['/equipo', r.id]">👥</button>
+              <button class="icon-btn" title="Ver Avances" [routerLink]="['/avance', r.id]">📈</button>
+              <button class="icon-btn" title="Editar" (click)="editarFila(r)">✎</button>
+              <button class="icon-btn danger" title="Eliminar" (click)="eliminarFila(r)">🗑</button>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="add-row">
+      <a (click)="agregarFila()">+ Agregar proyecto</a>
+    </div>
+
+    <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+  </div>
+</div>

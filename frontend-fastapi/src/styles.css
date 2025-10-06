@@ -1,0 +1,78 @@
+/* You can add global styles to this file, and also import other style files */
+/* CSS de DataTables y Buttons */
+/* ====== PALETA "Airtable-ish" ====== */
+:root{
+  --bg: #f7fafc;                 /* fondo claro */
+  --panel: #ffffff;              /* paneles / tarjetas */
+  --text: #0f172a;               /* texto */
+  --muted:#64748b;               /* texto secundario */
+  --primary:#0ea5e9;             /* cyan/teal */
+  --primary-2:#14b8a6;           /* teal */
+  --accent:#f59e0b;              /* amarillo pill */
+  --border:#e5e7eb;              /* bordes suaves */
+  --stripe:#f8fafc;              /* rayado tabla */
+  --hover:#eef9ff;               /* hover fila */
+  --success:#10b981;
+  --danger:#ef4444;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  background:
+    radial-gradient(900px 400px at 85% -5%, #e0f2fe 0%, transparent 70%),
+    radial-gradient(900px 400px at -10% 110%, #ccfbf1 0%, transparent 70%),
+    var(--bg);
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+}
+
+/* Botón primario Material en la paleta */
+.mdc-button--raised, .mdc-button--unelevated{
+  background: linear-gradient(90deg, var(--primary), var(--primary-2)) !important;
+  color:#fff !important;
+  box-shadow: 0 8px 20px rgba(2,132,199,.25);
+}
+.mdc-button--raised:hover{ filter: brightness(1.06); }
+
+/* Campos Material */
+.mat-mdc-form-field{
+  --mdc-outlined-text-field-outline-color: var(--border);
+  --mdc-outlined-text-field-hover-outline-color: var(--muted);
+  --mdc-outlined-text-field-focus-outline-color: var(--primary);
+  --mdc-outlined-text-field-label-text-color: var(--muted);
+}
+
+/* Select y menús */
+.mat-mdc-select-panel, .mdc-menu-surface{
+  background:var(--panel) !important;
+  border:1px solid var(--border);
+}
+.mat-mdc-option{ color:var(--text) !important; }
+.mat-mdc-option.mdc-list-item--selected,
+.mat-mdc-option:hover{ background:var(--hover) !important; }
+
+/* Tarjetas/controles */
+.mat-mdc-card, .mat-mdc-table, .mat-mdc-paginator{
+  background:var(--panel) !important;
+  color:var(--text) !important;
+  border:1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Toolbar superior estilo “Airtable” */
+.mat-toolbar{
+  background: var(--panel) !important;
+  border:1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Pills (etiquetas) */
+.pill{
+  display:inline-flex; align-items:center; gap:.35rem;
+  padding:.25rem .6rem; border-radius:999px; font-size:.78rem; font-weight:600;
+  background:#fff; border:1px solid var(--border); color:var(--muted);
+}
+.pill--accent{ background:#fff7ed; border-color:#fed7aa; color:#b45309;}
+.pill--ok{ background:#ecfdf5; border-color:#bbf7d0; color:#047857;}
+.pill--warn{ background:#fff1f2; border-color:#fecdd3; color:#be123c;}

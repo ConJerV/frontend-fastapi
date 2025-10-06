@@ -1,0 +1,24 @@
+<!-- src/app/components/dashboard/dashboard.html -->
+<div class="page">
+  <h2 style="margin-bottom: 10px;">Dashboard</h2>
+
+  <div class="cards">
+    <div class="card stat">
+      <div class="stat-title">Propuestas</div>
+      <div class="stat-value">{{ totalPropuestas }}</div>
+      <a routerLink="/propuestas" class="stat-link">Ver propuestas →</a>
+    </div>
+
+    <div class="card stat">
+      <div class="stat-title">En producción</div>
+      <div class="stat-value">{{ enProduccion }}</div>
+    </div>
+
+    <div class="card stat">
+      <div class="stat-title">Pendientes</div>
+      <div class="stat-value">{{ pendientes }}</div>
+    </div>
+  </div>
+
+  <!-- más widgets, tablas simples, etc. -->
+</div>

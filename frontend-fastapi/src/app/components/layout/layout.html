@@ -1,0 +1,22 @@
+<div class="layout" [class.sidebar-collapsed]="!sidebarOpen" [class.sidebar-open]="sidebarOpen">
+  <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+
+  <div class="main-content" (click)="closeSidebarIfMobile()">
+    <nav class="sidebar" role="navigation" aria-label="Menú principal">
+      <ul>
+        <li><a routerLink="/propuestas" routerLinkActive="active" class="nav-link">📄 <span class="nav-text">Propuestas</span></a></li>
+        <li><a routerLink="/proyectos"  routerLinkActive="active" class="nav-link">📁 <span class="nav-text">Proyectos</span></a></li>
+        <li><a routerLink="/facturas"  routerLinkActive="active" class="nav-link">💰 <span class="nav-text">Facturas</span></a></li>
+        <li><a routerLink="/reportes"   routerLinkActive="active" class="nav-link">📊 <span class="nav-text">Reportes</span></a></li>
+        <li><a routerLink="/configuracion" routerLinkActive="active" class="nav-link">⚙️ <span class="nav-text">Configuración</span></a></li>
+        <li><a routerLink="/dashboard"  routerLinkActive="active" class="nav-link">📌 <span class="nav-text">Dashboard</span></a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <div class="overlay" *ngIf="isMobile && sidebarOpen" (click)="sidebarOpen=false"></div>
+</div>

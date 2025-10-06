@@ -1,0 +1,151 @@
+/* ===== Fondo “hero” con degradado oscuro tipo app moderna ===== */
+.login-hero {
+  min-height: 100vh;
+  padding: 32px 20px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 80% at 15% 10%, rgba(44, 77, 255, .35) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(60% 80% at 85% 90%, rgba(255, 83, 112, .35) 0%, rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, #0b1530 0%, #0f1d45 60%, #0b1530 100%);
+  color: #e9eefc;
+}
+
+/* ===== Panel central con glassmorphism ===== */
+.login-panel {
+  width: min(520px, 92vw);
+  padding: 34px 28px 26px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, .35),
+    inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Avatar circular */
+.avatar {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #dfe7ff;
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.avatar .mat-icon {
+  font-size: 46px;
+  width: 46px;
+  height: 46px;
+}
+
+/* Título */
+.title {
+  text-align: center;
+  font-size: 26px;
+  margin: 6px 0 18px;
+  color: #f3f6ff;
+  letter-spacing: .3px;
+}
+
+/* Campos “glass” sobre Material */
+.full-width { width: 100%; }
+
+.field.glass .mdc-text-field--filled,
+.field.glass .mat-mdc-text-field-wrapper {
+  background: rgba(255,255,255,0.12) !important;
+  border-radius: 12px !important;
+}
+.field.glass .mdc-line-ripple { display: none; }
+.field.glass .mdc-notched-outline__path { stroke: rgba(255,255,255,0.18) !important; }
+.field.glass .mat-mdc-form-field-focus-overlay { background: transparent !important; }
+
+.field.glass .mat-mdc-input-element,
+.field.glass .mat-mdc-floating-label,
+.field.glass .mat-mdc-form-field-icon-suffix .mat-icon,
+.field.glass .mat-mdc-form-field-icon-prefix .mat-icon {
+  color: #e9eefc !important;
+}
+
+.field.glass .mat-mdc-input-element::placeholder { color: rgba(233,238,252,.75); }
+
+/* Row utilidades */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 2px 14px;
+}
+.muted { color: #c8d3ff; }
+
+/* Link claro */
+.link {
+  color: #9ec1ff;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+.link:hover { text-decoration: underline; }
+
+/* Botón principal */
+.btn-login {
+  height: 46px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  background: linear-gradient(180deg, #4c82ff 0%, #3465f3 100%) !important;
+  box-shadow: 0 14px 28px rgba(62, 110, 255, 0.30);
+}
+.btn-login:hover { filter: brightness(1.06); }
+
+/* Separador */
+.or {
+  text-align: center;
+  color: #c8d3ff;
+  margin: 14px 0 10px;
+}
+
+/* Botón Microsoft */
+.btn-ms {
+  height: 46px;
+  border-radius: 12px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  color: #e9eefc !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+}
+.btn-ms:hover {
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 10px 24px rgba(13, 45, 80, 0.25);
+}
+.btn-ms img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Error */
+.error {
+  margin: 8px 0 10px;
+  color: #ffd1d1;
+  background: rgba(255, 84, 84, 0.14);
+  border: 1px solid rgba(255, 84, 84, 0.25);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+/* Accesibilidad: focus ring visible en dark */
+.login-panel :focus-visible {
+  outline: 2px solid rgba(146, 182, 255, 0.9);
+  outline-offset: 2px;
+  border-radius: 10px;
+}

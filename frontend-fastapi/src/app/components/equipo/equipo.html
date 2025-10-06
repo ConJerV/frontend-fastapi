@@ -1,0 +1,115 @@
+<div class="page">
+  <div class="section-head">
+    <span class="rail rail--green"></span>
+    <h2>Equipo — Proyecto {{ proyectoId }}</h2>
+  </div>
+
+  <div class="topbar">
+    <div class="left">
+      <button class="btn-primary" (click)="volver()">← Volver</button>
+      <button class="btn-secondary" (click)="agregarFila()">+ Agregar integrante</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <table class="table-simple">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Dedicación (%)</th>
+          <th>Desde</th>
+          <th>Hasta</th>
+          <th>Comentario</th>
+          <th style="width:120px; text-align:center;">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="equipos.length === 0">
+          <td colspan="7" style="text-align:center; color:#6b7280;">Sin integrantes.</td>
+        </tr>
+
+        <tr *ngFor="let r of equipos" [class.saving]="r._saving">
+          <!-- Usuario -->
+          <td>
+            <ng-container *ngIf="r._isNew || r._edit; else userRead">
+              <select class="input sm" [(ngModel)]="r.usuario_id">
+                <option *ngFor="let u of usuarios" [ngValue]="u.id">{{ u.username }}</option>
+              </select>
+            </ng-container>
+            <ng-template #userRead>{{ r.usuario_nombre || usuarioLabel(r.usuario_id) }}</ng-template>
+          </td>
+
+          <!-- Rol -->
+          <td>
+            <ng-container *ngIf="r._isNew || r._edit; else rolRead">
+              <select class="input sm" [(ngModel)]="r.rol">
+                <option [ngValue]="'DEV'">Desarrollador</option>
+                <option [ngValue]="'QA'">Tester QA</option>
+                <option [ngValue]="'PM'">Project Manager</option>
+                <option [ngValue]="'UX'">Diseñador UX</option>
+              </select>
+            </ng-container>
+            <ng-template #rolRead>
+              <!-- Aquí mostramos el código o el label legible -->
+              {{ r.rol === 'DEV' ? 'Desarrollador' :
+                 r.rol === 'QA' ? 'Tester QA' :
+                 r.rol === 'PM' ? 'Project Manager' :
+                 r.rol === 'UX' ? 'Diseñador UX' : r.rol }}
+            </ng-template>
+          </td>
+
+          <!-- Dedicación -->
+          <td>
+            <ng-container *ngIf="r._isNew || r._edit; else dedRead">
+              <input class="input sm" type="number" min="0" max="100" [(ngModel)]="r.dedicacion" />
+            </ng-container>
+            <ng-template #dedRead>{{ r.dedicacion }}</ng-template>
+          </td>
+
+          <!-- Fecha desde -->
+          <td>
+            <ng-container *ngIf="r._isNew || r._edit; else fdRead">
+              <input class="input sm" type="date" [(ngModel)]="r.fecha_desde" />
+            </ng-container>
+            <ng-template #fdRead>{{ r.fecha_desde }}</ng-template>
+          </td>
+
+          <!-- Fecha hasta -->
+          <td>
+            <ng-container *ngIf="r._isNew || r._edit; else fhRead">
+              <input class="input sm" type="date" [(ngModel)]="r.fecha_hasta" />
+            </ng-container>
+            <ng-template #fhRead>{{ r.fecha_hasta }}</ng-template>
+          </td>
+
+          <!-- Comentario -->
+          <td>
+            <ng-container *ngIf="r._isNew || r._edit; else comRead">
+              <input class="input sm" [(ngModel)]="r.comentario" placeholder="Comentario" />
+            </ng-container>
+            <ng-template #comRead>{{ r.comentario || '—' }}</ng-template>
+          </td>
+
+          <!-- Acciones -->
+          <td class="actions">
+            <ng-container *ngIf="r._isNew || r._edit; else rowActions">
+              <button class="icon-btn ok" [disabled]="r._saving"
+                (click)="r._isNew ? guardarNuevo(r) : guardarFila(r)">✔</button>
+              <button class="icon-btn danger" [disabled]="r._saving"
+                (click)="cancelarFila(r)">✖</button>
+            </ng-container>
+
+            <ng-template #rowActions>
+              <button class="icon-btn" (click)="editarFila(r)">✎</button>
+              <button class="icon-btn danger" (click)="eliminarFila(r)">🗑</button>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+  </div>
+</div>
